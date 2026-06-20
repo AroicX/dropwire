@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Send files with DropWire</title>
+  <desc id="desc">Select files, accept on the receiver, and transfer directly with progress.</desc>
+  <rect width="1200" height="760" rx="32" fill="#eef5f1"/>
+  <rect x="64" y="64" width="1072" height="632" rx="28" fill="#111816"/>
+  <text x="112" y="136" fill="#eef5f1" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="800">3. Choose files and send directly</text>
+  <text x="112" y="184" fill="#9eb9b0" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600">WebSocket signals. WebRTC DataChannel moves bytes peer-to-peer.</text>
+  <rect x="130" y="260" width="340" height="260" rx="26" fill="#24302b"/>
+  <text x="166" y="322" fill="#eef5f1" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800">Send Files</text>
+  <rect x="166" y="360" width="268" height="92" rx="16" fill="#17201b" stroke="#52625c" stroke-dasharray="8 8"/>
+  <text x="226" y="414" fill="#eef5f1" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800">Drop files here</text>
+  <rect x="166" y="474" width="268" height="22" rx="11" fill="#2f6f73"/>
+  <path d="M520 390c80-80 220-80 300 0" fill="none" stroke="#d96f32" stroke-width="18" stroke-linecap="round"/>
+  <path d="m790 328 58 62-74 38" fill="none" stroke="#d96f32" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="850" y="260" width="220" height="260" rx="26" fill="#24302b"/>
+  <text x="888" y="322" fill="#eef5f1" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800">Incoming</text>
+  <rect x="888" y="358" width="144" height="48" rx="12" fill="#2f6f73"/>
+  <text x="928" y="390" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800">Accept</text>
+  <rect x="888" y="430" width="144" height="18" rx="9" fill="#17201b"/>
+  <rect x="888" y="430" width="106" height="18" rx="9" fill="#d96f32"/>
+</svg>

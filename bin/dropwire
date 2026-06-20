@@ -1,0 +1,176 @@
+#!/usr/bin/env node
+
+const { spawn } = require('node:child_process');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const readline = require('node:readline');
+
+const root = path.resolve(path.dirname(fs.realpathSync(__filename)), '..');
+const webPort = process.env.WEB_PORT || '5173';
+const apiPort = process.env.PORT || '8080';
+const statsUrl = `http://localhost:${apiPort}/api/stats`;
+const configUrl = `http://localhost:${apiPort}/api/config`;
+const logs = [];
+const children = [];
+
+let stats = null;
+let config = null;
+let stopping = false;
+
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  console.log(`DropWire CLI
+
+Usage:
+  dropwire
+
+Options:
+  -h, --help     Show this help
+  -v, --version  Show version
+
+Environment:
+  WEB_PORT=5173  Vite web port
+  PORT=8080      Go signaling server port
+`);
+  process.exit(0);
+}
+
+if (process.argv.includes('--version') || process.argv.includes('-v')) {
+  const pkg = require(path.join(root, 'package.json'));
+  console.log(pkg.version || '0.0.0');
+  process.exit(0);
+}
+
+function pushLog(source, chunk) {
+  const lines = chunk
+    .toString()
+    .split(/\r?\n/)
+    .map((line) => line.trimEnd())
+    .filter(Boolean);
+  for (const line of lines) {
+    logs.push({ source, line });
+  }
+  while (logs.length > 9) {
+    logs.shift();
+  }
+}
+
+function startProcess(label, command, args, extraEnv = {}) {
+  const child = spawn(command, args, {
+    cwd: root,
+    env: { ...process.env, WEB_PORT: webPort, PORT: apiPort, ...extraEnv },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  children.push(child);
+  child.stdout.on('data', (chunk) => pushLog(label, chunk));
+  child.stderr.on('data', (chunk) => pushLog(label, chunk));
+  child.on('exit', (code) => {
+    if (!stopping) {
+      pushLog(label, `exited with code ${code}`);
+      if (code !== 0) {
+        pushLog(label, `check that ports ${webPort}/${apiPort} are free, then restart dropwire`);
+      }
+    }
+  });
+  return child;
+}
+
+function getJson(url) {
+  return new Promise((resolve) => {
+    const req = http.get(url, (res) => {
+      let body = '';
+      res.setEncoding('utf8');
+      res.on('data', (chunk) => {
+        body += chunk;
+      });
+      res.on('end', () => {
+        try {
+          resolve(JSON.parse(body));
+        } catch {
+          resolve(null);
+        }
+      });
+    });
+    req.on('error', () => resolve(null));
+    req.setTimeout(700, () => {
+      req.destroy();
+      resolve(null);
+    });
+  });
+}
+
+async function poll() {
+  const [nextStats, nextConfig] = await Promise.all([getJson(statsUrl), getJson(configUrl)]);
+  if (nextStats) stats = nextStats;
+  if (nextConfig) config = nextConfig;
+}
+
+function formatUptime(seconds = 0) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins}m ${secs}s`;
+}
+
+function draw() {
+  const roomList = stats?.rooms?.length
+    ? stats.rooms.map((room) => `${room.code} (${room.devices}/5)`).join(', ')
+    : 'none';
+  const deviceList = stats?.devices?.length
+    ? stats.devices.map((device) => `  - ${device.name}`).join('\n')
+    : '  - no devices connected';
+  const logLines = logs.length
+    ? logs.map((entry) => `  ${entry.source.padEnd(6)} ${entry.line}`).join('\n')
+    : '  waiting for logs...';
+
+  readline.cursorTo(process.stdout, 0, 0);
+  readline.clearScreenDown(process.stdout);
+  process.stdout.write(`DropWire local\n`);
+  process.stdout.write(`\n`);
+  process.stdout.write(`Web       http://localhost:${webPort}\n`);
+  process.stdout.write(`Network   ${config?.lanOrigin || 'detecting...'}\n`);
+  process.stdout.write(`API       http://localhost:${apiPort}\n`);
+  process.stdout.write(`WS        ${config?.wsUrl || 'detecting...'}\n`);
+  process.stdout.write(`\n`);
+  process.stdout.write(`Uptime    ${formatUptime(stats?.uptimeSeconds || 0)}\n`);
+  process.stdout.write(`Devices   ${stats?.clients ?? 0}\n`);
+  process.stdout.write(`Rooms     ${roomList}\n`);
+  process.stdout.write(`Messages  ${stats?.messages ?? 0}\n`);
+  process.stdout.write(`Invites   ${stats?.invites ?? 0}\n`);
+  process.stdout.write(`\n`);
+  process.stdout.write(`Radar\n${deviceList}\n`);
+  process.stdout.write(`\n`);
+  process.stdout.write(`Logs\n${logLines}\n`);
+  process.stdout.write(`\n`);
+  process.stdout.write(`Press Ctrl+C to stop DropWire.\n`);
+}
+
+function stop() {
+  if (stopping) return;
+  stopping = true;
+  for (const child of children) {
+    if (!child.killed) {
+      child.kill('SIGINT');
+    }
+  }
+  setTimeout(() => process.exit(0), 250);
+}
+
+process.on('SIGINT', stop);
+process.on('SIGTERM', stop);
+
+if (!fs.existsSync(path.join(root, 'apps/web/package.json'))) {
+  console.error(`DropWire project files were not found from ${root}`);
+  process.exit(1);
+}
+
+startProcess('api', 'go', ['run', './apps/server/cmd/dropwire']);
+startProcess('web', 'npm', ['run', 'dev', '--workspace', 'apps/web']);
+
+process.stdout.write('\x1b[?25l');
+process.on('exit', () => process.stdout.write('\x1b[?25h'));
+
+setInterval(() => {
+  void poll().then(draw);
+}, 1000);
+
+void poll().then(draw);

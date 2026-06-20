@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Use DropWire radar</title>
+  <desc id="desc">Open DropWire on nearby browsers and connect from the radar panel.</desc>
+  <rect width="1200" height="760" rx="32" fill="#eef5f1"/>
+  <rect x="64" y="64" width="1072" height="632" rx="28" fill="#111816"/>
+  <text x="112" y="136" fill="#eef5f1" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="800">1. Open DropWire on each device</text>
+  <text x="112" y="184" fill="#9eb9b0" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600">Radar shows devices that are online now.</text>
+  <g transform="translate(130 250)">
+    <rect width="270" height="310" rx="28" fill="#24302b"/>
+    <text x="32" y="58" fill="#eef5f1" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800">Radar</text>
+    <circle cx="220" cy="47" r="18" fill="#2f6f73"/>
+    <rect x="32" y="100" width="206" height="58" rx="14" fill="#17201b"/>
+    <text x="56" y="137" fill="#eef5f1" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">iPhone Safari</text>
+    <rect x="32" y="178" width="206" height="58" rx="14" fill="#17201b"/>
+    <text x="56" y="215" fill="#eef5f1" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">Android Chrome</text>
+  </g>
+  <g transform="translate(520 252)">
+    <circle cx="132" cy="132" r="132" fill="#2f6f73" opacity=".18"/>
+    <circle cx="132" cy="132" r="88" fill="#2f6f73" opacity=".25"/>
+    <circle cx="132" cy="132" r="36" fill="#d96f32"/>
+    <path d="M132 132 238 78" stroke="#eef5f1" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="238" cy="78" r="18" fill="#eef5f1"/>
+    <path d="M132 132 64 232" stroke="#eef5f1" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="64" cy="232" r="18" fill="#eef5f1"/>
+  </g>
+  <g transform="translate(830 310)">
+    <rect width="220" height="86" rx="18" fill="#d96f32"/>
+    <text x="58" y="54" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">Connect</text>
+  </g>
+</svg>

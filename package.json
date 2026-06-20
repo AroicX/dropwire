@@ -1,0 +1,16 @@
+{
+  "name": "dropwire",
+  "private": true,
+  "bin": {
+    "dropwire": "./bin/dropwire"
+  },
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/web",
+    "build": "npm run build --workspace apps/web",
+    "preview": "npm run preview --workspace apps/web",
+    "server": "go run ./apps/server/cmd/dropwire"
+  }
+}

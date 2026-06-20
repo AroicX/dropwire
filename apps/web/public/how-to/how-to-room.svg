@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Create or join a DropWire room</title>
+  <desc id="desc">A room code and QR code let another device join DropWire.</desc>
+  <rect width="1200" height="760" rx="32" fill="#eef5f1"/>
+  <rect x="64" y="64" width="1072" height="632" rx="28" fill="#111816"/>
+  <text x="112" y="136" fill="#eef5f1" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="800">2. Create a room or scan the QR</text>
+  <text x="112" y="184" fill="#9eb9b0" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600">Room codes are local and stored in memory.</text>
+  <rect x="126" y="250" width="410" height="350" rx="26" fill="#24302b"/>
+  <text x="164" y="310" fill="#9eb9b0" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700">Room code</text>
+  <text x="164" y="374" fill="#eef5f1" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="900">78PPSW</text>
+  <rect x="164" y="416" width="130" height="130" rx="10" fill="#fff"/>
+  <path d="M182 434h36v36h-36zM240 434h36v36h-36zM182 492h36v36h-36zM240 492h16v16h20v20h-36z" fill="#111816"/>
+  <path d="M620 425h250" stroke="#2f6f73" stroke-width="18" stroke-linecap="round"/>
+  <path d="m836 380 70 45-70 45" fill="none" stroke="#2f6f73" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="920" y="292" width="116" height="230" rx="24" fill="#eef5f1"/>
+  <rect x="940" y="326" width="76" height="150" rx="10" fill="#17201b"/>
+  <circle cx="978" cy="496" r="10" fill="#d96f32"/>
+</svg>

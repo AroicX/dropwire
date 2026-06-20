@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">DropWire app icon</title>
+  <desc id="desc">A rounded app icon with linked transfer paths.</desc>
+  <defs>
+    <linearGradient id="bg" x1="120" y1="96" x2="904" y2="928" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17201b"/>
+      <stop offset="1" stop-color="#2f6f73"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#bg)"/>
+  <rect x="192" y="192" width="640" height="640" rx="154" fill="#eef5f1"/>
+  <path d="M338 512c0-96.1 77.9-174 174-174h174v120H512a54 54 0 0 0 0 108h54v120h-54c-96.1 0-174-77.9-174-174Z" fill="#2f6f73"/>
+  <path d="M686 512c0 96.1-77.9 174-174 174H338V566h174a54 54 0 0 0 0-108h-54V338h54c96.1 0 174 77.9 174 174Z" fill="#d96f32"/>
+  <circle cx="512" cy="512" r="48" fill="#111816"/>
+</svg>

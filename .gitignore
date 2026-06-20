@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.gocache/
+*.tsbuildinfo
+
+.DS_Store
+
+# Publishing drafts and generated blog assets are kept local.
+docs/blog/

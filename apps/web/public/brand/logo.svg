@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180" role="img" aria-labelledby="title desc">
+  <title id="title">DropWire logo</title>
+  <desc id="desc">DropWire wordmark with a peer-to-peer transfer mark.</desc>
+  <rect width="720" height="180" rx="28" fill="#111816"/>
+  <g transform="translate(36 36)">
+    <rect x="0" y="0" width="108" height="108" rx="24" fill="#eef5f1"/>
+    <path d="M28 54c0-14.36 11.64-26 26-26h26v18H54a8 8 0 0 0 0 16h8v18h-8c-14.36 0-26-11.64-26-26Z" fill="#2f6f73"/>
+    <path d="M80 54c0 14.36-11.64 26-26 26H28V62h26a8 8 0 0 0 0-16h-8V28h8c14.36 0 26 11.64 26 26Z" fill="#d96f32"/>
+    <circle cx="54" cy="54" r="8" fill="#111816"/>
+  </g>
+  <text x="176" y="105" fill="#eef5f1" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="800">DropWire</text>
+  <text x="180" y="138" fill="#8fb8ac" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600">nearby browser file transfer</text>
+</svg>

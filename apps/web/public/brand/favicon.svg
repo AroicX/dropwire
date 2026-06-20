@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="DropWire">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#111816"/>
+  <path d="M18 32c0-7.73 6.27-14 14-14h14v10H32a4 4 0 0 0 0 8h4v10h-4c-7.73 0-14-6.27-14-14Z" fill="#2f6f73"/>
+  <path d="M46 32c0 7.73-6.27 14-14 14H18V36h14a4 4 0 0 0 0-8h-4V18h4c7.73 0 14 6.27 14 14Z" fill="#d96f32"/>
+  <circle cx="32" cy="32" r="4" fill="#eef5f1"/>
+</svg>
